@@ -1,0 +1,5 @@
+class          precision  recall     f1  support
+ArmRaise           1.000   1.000  1.000       10
+JumpingJack        1.000   1.000  1.000       10
+Taekwondo          1.000   1.000  1.000       15
+accuracy = 1.000  (diagonal / total = 35/35)

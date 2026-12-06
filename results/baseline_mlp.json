@@ -1,0 +1,612 @@
+{
+  "args": {
+    "data": "data/dataset/raw_xyz",
+    "model": "mlp",
+    "name": "baseline_mlp",
+    "epochs": 30,
+    "batch": 16,
+    "lr": 0.001,
+    "wd": 0.0,
+    "hidden": 128,
+    "dropout": 0.0,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "summary": {
+    "val_window_acc": {
+      "mean": 0.8379821958456974,
+      "std": 0.010715412513512037
+    },
+    "val_video_acc": {
+      "mean": 0.9333333333333333,
+      "std": 0.08164965809277258
+    },
+    "test_window_acc": {
+      "mean": 0.9623616236162361,
+      "std": 0.003615483015178101
+    },
+    "test_video_acc": {
+      "mean": 1.0,
+      "std": 0.0
+    }
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "best_val_window_acc": 0.827893175074184,
+      "val": {
+        "window_acc": 0.827893175074184,
+        "window_confusion": [
+          [
+            72,
+            3,
+            44
+          ],
+          [
+            5,
+            78,
+            1
+          ],
+          [
+            5,
+            0,
+            129
+          ]
+        ],
+        "video_acc": 1.0,
+        "video_confusion": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "wrong_videos": []
+      },
+      "test": {
+        "window_acc": 0.9630996309963099,
+        "window_confusion": [
+          [
+            71,
+            5,
+            2
+          ],
+          [
+            3,
+            64,
+            0
+          ],
+          [
+            0,
+            0,
+            126
+          ]
+        ],
+        "video_acc": 1.0,
+        "video_confusion": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "wrong_videos": []
+      }
+    },
+    {
+      "seed": 1,
+      "best_val_window_acc": 0.8397626112759644,
+      "val": {
+        "window_acc": 0.8397626112759644,
+        "window_confusion": [
+          [
+            78,
+            1,
+            40
+          ],
+          [
+            4,
+            80,
+            0
+          ],
+          [
+            8,
+            1,
+            125
+          ]
+        ],
+        "video_acc": 0.8333333333333334,
+        "video_confusion": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "wrong_videos": [
+          2
+        ]
+      },
+      "test": {
+        "window_acc": 0.955719557195572,
+        "window_confusion": [
+          [
+            69,
+            1,
+            8
+          ],
+          [
+            3,
+            64,
+            0
+          ],
+          [
+            0,
+            0,
+            126
+          ]
+        ],
+        "video_acc": 1.0,
+        "video_confusion": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "wrong_videos": []
+      }
+    },
+    {
+      "seed": 2,
+      "best_val_window_acc": 0.8427299703264095,
+      "val": {
+        "window_acc": 0.8427299703264095,
+        "window_confusion": [
+          [
+            81,
+            2,
+            36
+          ],
+          [
+            5,
+            79,
+            0
+          ],
+          [
+            9,
+            1,
+            124
+          ]
+        ],
+        "video_acc": 1.0,
+        "video_confusion": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "wrong_videos": []
+      },
+      "test": {
+        "window_acc": 0.9630996309963099,
+        "window_confusion": [
+          [
+            73,
+            0,
+            5
+          ],
+          [
+            2,
+            65,
+            0
+          ],
+          [
+            2,
+            1,
+            123
+          ]
+        ],
+        "video_acc": 1.0,
+        "video_confusion": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "wrong_videos": []
+      }
+    },
+    {
+      "seed": 3,
+      "best_val_window_acc": 0.8249258160237388,
+      "val": {
+        "window_acc": 0.8249258160237388,
+        "window_confusion": [
+          [
+            69,
+            1,
+            49
+          ],
+          [
+            4,
+            80,
+            0
+          ],
+          [
+            4,
+            1,
+            129
+          ]
+        ],
+        "video_acc": 0.8333333333333334,
+        "video_confusion": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "wrong_videos": [
+          2
+        ]
+      },
+      "test": {
+        "window_acc": 0.966789667896679,
+        "window_confusion": [
+          [
+            72,
+            5,
+            1
+          ],
+          [
+            2,
+            65,
+            0
+          ],
+          [
+            1,
+            0,
+            125
+          ]
+        ],
+        "video_acc": 1.0,
+        "video_confusion": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "wrong_videos": []
+      }
+    },
+    {
+      "seed": 4,
+      "best_val_window_acc": 0.8545994065281899,
+      "val": {
+        "window_acc": 0.8545994065281899,
+        "window_confusion": [
+          [
+            84,
+            2,
+            33
+          ],
+          [
+            4,
+            79,
+            1
+          ],
+          [
+            8,
+            1,
+            125
+          ]
+        ],
+        "video_acc": 1.0,
+        "video_confusion": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "wrong_videos": []
+      },
+      "test": {
+        "window_acc": 0.9630996309963099,
+        "window_confusion": [
+          [
+            71,
+            0,
+            7
+          ],
+          [
+            2,
+            65,
+            0
+          ],
+          [
+            0,
+            1,
+            125
+          ]
+        ],
+        "video_acc": 1.0,
+        "video_confusion": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "wrong_videos": []
+      }
+    }
+  ],
+  "videos": {
+    "train": [
+      {
+        "video_id": "Taekwondo_01",
+        "cls": "Taekwondo",
+        "n_windows": 75
+      },
+      {
+        "video_id": "Taekwondo_02",
+        "cls": "Taekwondo",
+        "n_windows": 73
+      },
+      {
+        "video_id": "Taekwondo_03",
+        "cls": "Taekwondo",
+        "n_windows": 51
+      },
+      {
+        "video_id": "Taekwondo_06",
+        "cls": "Taekwondo",
+        "n_windows": 52
+      },
+      {
+        "video_id": "Taekwondo_10",
+        "cls": "Taekwondo",
+        "n_windows": 62
+      },
+      {
+        "video_id": "ArmRaise_01",
+        "cls": "ArmRaise",
+        "n_windows": 61
+      },
+      {
+        "video_id": "ArmRaise_02",
+        "cls": "ArmRaise",
+        "n_windows": 80
+      },
+      {
+        "video_id": "ArmRaise_03",
+        "cls": "ArmRaise",
+        "n_windows": 20
+      },
+      {
+        "video_id": "ArmRaise_04",
+        "cls": "ArmRaise",
+        "n_windows": 153
+      },
+      {
+        "video_id": "ArmRaise_05",
+        "cls": "ArmRaise",
+        "n_windows": 44
+      },
+      {
+        "video_id": "ArmRaise_06",
+        "cls": "ArmRaise",
+        "n_windows": 49
+      },
+      {
+        "video_id": "JumpingJack_01",
+        "cls": "JumpingJack",
+        "n_windows": 9
+      },
+      {
+        "video_id": "JumpingJack_02",
+        "cls": "JumpingJack",
+        "n_windows": 7
+      },
+      {
+        "video_id": "JumpingJack_03",
+        "cls": "JumpingJack",
+        "n_windows": 64
+      },
+      {
+        "video_id": "JumpingJack_04",
+        "cls": "JumpingJack",
+        "n_windows": 23
+      },
+      {
+        "video_id": "JumpingJack_05",
+        "cls": "JumpingJack",
+        "n_windows": 39
+      },
+      {
+        "video_id": "JumpingJack_06",
+        "cls": "JumpingJack",
+        "n_windows": 52
+      }
+    ],
+    "val": [
+      {
+        "video_id": "Taekwondo_04",
+        "cls": "Taekwondo",
+        "n_windows": 72
+      },
+      {
+        "video_id": "Taekwondo_05",
+        "cls": "Taekwondo",
+        "n_windows": 62
+      },
+      {
+        "video_id": "ArmRaise_07",
+        "cls": "ArmRaise",
+        "n_windows": 59
+      },
+      {
+        "video_id": "ArmRaise_08",
+        "cls": "ArmRaise",
+        "n_windows": 60
+      },
+      {
+        "video_id": "JumpingJack_07",
+        "cls": "JumpingJack",
+        "n_windows": 42
+      },
+      {
+        "video_id": "JumpingJack_08",
+        "cls": "JumpingJack",
+        "n_windows": 42
+      }
+    ],
+    "test": [
+      {
+        "video_id": "Taekwondo_07",
+        "cls": "Taekwondo",
+        "n_windows": 39
+      },
+      {
+        "video_id": "Taekwondo_08",
+        "cls": "Taekwondo",
+        "n_windows": 42
+      },
+      {
+        "video_id": "Taekwondo_09",
+        "cls": "Taekwondo",
+        "n_windows": 45
+      },
+      {
+        "video_id": "ArmRaise_09",
+        "cls": "ArmRaise",
+        "n_windows": 49
+      },
+      {
+        "video_id": "ArmRaise_10",
+        "cls": "ArmRaise",
+        "n_windows": 29
+      },
+      {
+        "video_id": "JumpingJack_09",
+        "cls": "JumpingJack",
+        "n_windows": 60
+      },
+      {
+        "video_id": "JumpingJack_10",
+        "cls": "JumpingJack",
+        "n_windows": 7
+      }
+    ]
+  }
+}

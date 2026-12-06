@@ -1,0 +1,5 @@
+class          precision  recall     f1  support
+ArmRaise           0.873   0.645  0.742      595
+JumpingJack        0.968   0.943  0.955      420
+Taekwondo          0.756   0.943  0.839      670
+accuracy = 0.838  (diagonal / total = 1412/1685)

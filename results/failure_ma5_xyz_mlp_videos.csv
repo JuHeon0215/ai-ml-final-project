@@ -1,0 +1,14 @@
+split,video_id,true,n_windows,win_acc_mean_over_seeds,win_acc_min_seed,win_acc_ensemble,video_pred,video_correct
+val,Taekwondo_04,Taekwondo,72,0.897,0.875,0.903,Taekwondo,True
+val,Taekwondo_05,Taekwondo,62,0.955,0.935,0.952,Taekwondo,True
+val,ArmRaise_07,ArmRaise,59,0.976,0.932,1.0,ArmRaise,True
+val,ArmRaise_08,ArmRaise,60,0.88,0.85,0.9,ArmRaise,True
+val,JumpingJack_07,JumpingJack,42,0.89,0.881,0.905,JumpingJack,True
+val,JumpingJack_08,JumpingJack,42,0.986,0.976,0.976,JumpingJack,True
+test,Taekwondo_07,Taekwondo,39,0.985,0.974,0.974,Taekwondo,True
+test,Taekwondo_08,Taekwondo,42,0.967,0.952,0.976,Taekwondo,True
+test,Taekwondo_09,Taekwondo,45,0.973,0.933,1.0,Taekwondo,True
+test,ArmRaise_09,ArmRaise,49,0.91,0.857,0.918,ArmRaise,True
+test,ArmRaise_10,ArmRaise,29,1.0,1.0,1.0,ArmRaise,True
+test,JumpingJack_09,JumpingJack,60,0.947,0.933,0.967,JumpingJack,True
+test,JumpingJack_10,JumpingJack,7,1.0,1.0,1.0,JumpingJack,True
