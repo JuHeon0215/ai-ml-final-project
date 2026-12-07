@@ -1,0 +1,23 @@
+ma5_xyzvel_mlp: synthetic robustness (5-seed mean; see script docstring for limits)
+
+[val]
+condition  windows  win_acc  win_acc_std  video_acc  recall_ArmRaise  recall_JumpingJack  recall_Taekwondo
+ original      337    0.944        0.003      1.000            0.945               0.933             0.951
+    yaw30      337    0.710        0.056      0.767            0.946               0.379             0.709
+    yaw60      337    0.522        0.017      0.667            0.745               0.002             0.649
+    yaw90      337    0.379        0.006      0.400            0.190               0.000             0.784
+scale0.85      337    0.583        0.024      0.633            0.008               0.829             0.939
+scale1.15      337    0.702        0.028      0.800            1.000               0.817             0.366
+ speed0.8      421    0.926        0.007      1.000            0.945               0.899             0.926
+speed1.25      268    0.951        0.011      1.000            0.960               0.946             0.947
+
+[test]
+condition  windows  win_acc  win_acc_std  video_acc  recall_ArmRaise  recall_JumpingJack  recall_Taekwondo
+ original      271    0.987        0.004      1.000            0.995               0.973             0.990
+    yaw30      271    0.818        0.042      0.743            1.000               0.316             0.973
+    yaw60      271    0.712        0.026      0.686            0.959               0.000             0.938
+    yaw90      271    0.478        0.026      0.429            0.131               0.000             0.948
+scale0.85      271    0.666        0.050      0.714            0.049               0.800             0.978
+scale1.15      271    0.730        0.051      0.857            1.000               0.484             0.694
+ speed0.8      340    0.976        0.009      1.000            1.000               0.929             0.986
+speed1.25      215    0.991        0.006      1.000            0.984               0.981             1.000
