@@ -1,6 +1,6 @@
 # Video-based Human Action Recognition (MediaPipe 3D Keypoints)
 
-인공지능과 머신러닝 기말 프로젝트 | 오주헌 (20232705, 중앙대학교 예술공학과)
+인공지능과 머신러닝 기말 프로젝트 | 오주헌 (20232705)
 
 영상에서 MediaPipe BlazePose로 3D 키포인트를 추출하고, PyTorch 분류기로 동작을 인식합니다.
 분류 클래스는 **Taekwondo(태극 품새) / ArmRaise / JumpingJack** 3개이고, 클래스당 영상 10개(총 30개)를 사용했습니다.
