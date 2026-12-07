@@ -1,0 +1,40 @@
+ma5_xyzvel_mlp: confidence = max of seed-averaged softmax per window
+[val+test] windows=608 correct=591 wrong=17
+   correct: mean 0.960 median 0.994
+   wrong  : mean 0.784 median 0.882  min 0.472 max 0.998
+   conf < 0.6: wrong 5/17  correct 8/591 (1.4%)
+   conf < 0.7: wrong 7/17  correct 18/591 (3.0%)
+   conf < 0.8: wrong 7/17  correct 34/591 (5.8%)
+   conf < 0.9: wrong 9/17  correct 63/591 (10.7%)
+[val] windows=337 correct=322 wrong=15
+   correct: mean 0.944 median 0.989
+   wrong  : mean 0.817 median 0.913  min 0.480 max 0.998
+   conf < 0.6: wrong 4/15  correct 8/322 (2.5%)
+   conf < 0.7: wrong 5/15  correct 15/322 (4.7%)
+   conf < 0.8: wrong 5/15  correct 28/322 (8.7%)
+   conf < 0.9: wrong 7/15  correct 55/322 (17.1%)
+[test] windows=271 correct=269 wrong=2
+   correct: mean 0.980 median 0.998
+   wrong  : mean 0.539 median 0.539  min 0.472 max 0.606
+   conf < 0.6: wrong 1/2  correct 0/269 (0.0%)
+   conf < 0.7: wrong 2/2  correct 3/269 (1.1%)
+   conf < 0.8: wrong 2/2  correct 6/269 (2.2%)
+   conf < 0.9: wrong 2/2  correct 8/269 (3.0%)
+wrong windows:
+   val   Taekwondo_04     t=  0.0s true=Taekwondo pred=JumpingJack conf=0.959
+   val   Taekwondo_04     t=  8.5s true=Taekwondo pred=ArmRaise conf=0.513
+   val   Taekwondo_04     t=  9.0s true=Taekwondo pred=ArmRaise conf=0.643
+   val   Taekwondo_04     t= 15.0s true=Taekwondo pred=ArmRaise conf=0.995
+   val   Taekwondo_05     t=  0.0s true=Taekwondo pred=ArmRaise conf=0.913
+   val   Taekwondo_05     t=  8.0s true=Taekwondo pred=ArmRaise conf=0.984
+   val   ArmRaise_08      t=  5.5s true=ArmRaise pred=Taekwondo conf=0.480
+   val   ArmRaise_08      t= 20.5s true=ArmRaise pred=Taekwondo conf=0.552
+   val   ArmRaise_08      t= 21.0s true=ArmRaise pred=Taekwondo conf=0.824
+   val   ArmRaise_08      t= 21.5s true=ArmRaise pred=Taekwondo conf=0.520
+   val   JumpingJack_07   t=  0.0s true=JumpingJack pred=ArmRaise conf=0.997
+   val   JumpingJack_07   t=  0.5s true=JumpingJack pred=ArmRaise conf=0.998
+   val   JumpingJack_07   t=  1.0s true=JumpingJack pred=ArmRaise conf=0.997
+   val   JumpingJack_07   t=  1.5s true=JumpingJack pred=ArmRaise conf=0.991
+   val   JumpingJack_07   t= 10.5s true=JumpingJack pred=ArmRaise conf=0.882
+   test  JumpingJack_09   t=  0.0s true=JumpingJack pred=ArmRaise conf=0.472
+   test  JumpingJack_09   t=  0.5s true=JumpingJack pred=ArmRaise conf=0.606

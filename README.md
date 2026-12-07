@@ -29,6 +29,8 @@ scripts/
   reports.py             혼동행렬 PNG, precision/recall/F1
   check_channels.py      영상 채널 확인 (같은 채널이 train/test에 섞이는지 점검)
   analyze_failures.py    영상별 평가와 틀린 구간 분석 (results/failure_*)
+  analyze_arm_angles.py  Taekwondo_04 오분류 구간의 팔 각도 요약 (results/arm_angle_*)
+  analyze_confidence.py  맞은/틀린 윈도우의 확신도 비교 (results/confidence_*)
   run_ablation.sh        원인 분리 실험 실행 (6.4절)
   summarize_ablation.py  results/*.json에서 분리 실험 표 출력
 data/
@@ -204,7 +206,9 @@ val/test 영상 13개를 영상별로 평가했습니다 (5 seed 평균, 영상 
 | Taekwondo_04 (val) | 8.5–10초, 15–16초 | ArmRaise | 품새 중 팔을 옆으로 뻗은 자세 |
 
 - **데이터 쪽 원인으로 보이는 오류가 있습니다.** 영상 맨 앞의 정지 구간(JumpingJack_07, JumpingJack_09)과 설명 장면(ArmRaise_08)은 영상 단위 라벨이 그대로 붙지만 해당 동작이 아닙니다. 이 구간이 틀리는 것은 모델의 실패라기보다 윈도우 라벨이 정확하지 않은 문제에 가깝습니다. 영상 시작 0–1초의 오류는 Taekwondo_04, Taekwondo_05에서도 반복됩니다 (시작 자세는 직접 확인하지 않았습니다).
-- **비슷한 자세 때문에 생긴 오류가 있습니다.** Taekwondo_04에서 팔을 옆으로 뻗는 자세가 ArmRaise로 분류되었습니다. ArmRaise의 옆으로 팔 들기와 자세가 비슷하다고 해석할 수 있으나, 관절 값을 비교해 확인하지는 않았습니다.
+- **비슷한 자세 때문에 생긴 오류가 있습니다.** Taekwondo_04의 틀린 윈도우 3개(8.5, 9.0, 15.0초 시작)를 팔 각도로 비교했습니다 (`scripts/analyze_arm_angles.py`, 30프레임 윈도우 평균, 설명용 요약값이며 모델 입력은 아닙니다). 어깨에서 팔을 든 각도(상완과 몸통 아래 방향의 각)는 35–49°로 ArmRaise 윈도우 분포(중앙값 46°, 사분위 27–70°)의 한가운데(백분위 35–54%)에 있었고, 팔꿈치 각도는 124–127°로 ArmRaise 윈도우의 하위 3%(ArmRaise 중앙값 151°)이며 Taekwondo 중앙값(119°)에 가까웠습니다. 팔을 드는 정도는 ArmRaise와 구별되지 않으나 팔꿈치를 굽힌 정도는 Taekwondo 쪽이라, 모델이 팔을 드는 정도에 더 의존했다고 해석할 수 있습니다 (모델 내부를 확인한 것은 아니고, 윈도우 3개 기준입니다). 15.0초 윈도우는 팔 움직임이 거의 없는(외전각 변화폭 9.6°) 정지에 가까운 구간이었습니다.
+- **틀린 윈도우 중 라벨 문제의 비중.** seed 평균 예측(앙상블)이 틀린 윈도우는 val 15/337, test 2/271로 17개이고, 이 중 9개(53%)가 위에서 확인한 정지·설명 구간입니다(JumpingJack_07 4개, ArmRaise_08 3개, JumpingJack_09 2개). 이 9개를 제외하면 추정 정확도는 val 0.955 → 0.976, test 0.993 → 1.000입니다. 오류 구성을 설명하기 위한 추정치이며 평가 영상을 정리하거나 모델 선택에 쓰지 않았습니다 (표의 5 seed 평균 val 0.944, test 0.987과는 집계 방식이 다릅니다).
+- **확신도로는 오류를 일부만 가려낼 수 있습니다** (`scripts/analyze_confidence.py`, 앙상블 최대 확률). 맞은 윈도우의 확신도는 중앙값 0.994, 틀린 윈도우는 중앙값 0.882이며, 틀린 17개 중 7개만 확신도 0.7 미만이고 맞은 윈도우 591개 중 18개(3.0%)도 0.7 미만입니다. 틀린 윈도우 중 정지 구간(JumpingJack_07 0–2초, 확신도 0.99 이상)은 확신도가 높아서 걸러지지 않습니다. 임계값을 val/test에 맞춰 정한 것이 아니라 여러 값에서의 분포를 보인 것입니다.
 - **속도 특징은 직접 촬영한 ArmRaise_09의 오류를 없앴습니다.** xyz 입력에서는 이 영상의 윈도우 정확도가 0.910이었고 9–15.5초 구간에서 JumpingJack으로 잘못 분류되었는데, xyz+vel에서는 1.000이었습니다. test 혼동행렬(xyz, MLP)의 ArmRaise → JumpingJack 22개가 이 영상 하나에서 나온 값과 일치합니다. 직접 촬영한 두 동작은 팔 동작이 같고 하체(점프, 다리 벌림)만 다르므로, 위치만으로는 구분이 어렵고 속도 정보가 도움이 되었을 가능성이 있습니다.
 - **속도를 추가해도 남은 오류**는 ArmRaise_08의 설명 구간, JumpingJack_07의 정지 구간, Taekwondo_04의 일부 구간입니다. 앞의 둘은 위에서 본 것처럼 라벨 문제라서 입력 특징을 바꿔도 해결되지 않는다고 볼 수 있습니다.
 - 데모(`JumpingJack_09`)의 표본 프레임에서도 영상 맨 처음이 Taekwondo(0.66)로 표시되는 것이 관찰되었고(seed 하나, 위 표의 앙상블에서는 ArmRaise), 같은 정지 구간에 해당합니다.
@@ -220,7 +224,16 @@ val/test 영상 13개를 영상별로 평가했습니다 (5 seed 평균, 영상 
 
 1. `pip install -r requirements.txt` (Python 3.9)
 2. `p2_create_dataset.py`로 데이터셋 생성 (키포인트는 `data/raw_keypoints/`에 포함, 영상은 불필요)
-3. `p3_train.py`로 학습 (seed 0~4, 결과는 `results/`, 가중치는 `checkpoints/`)
+3. `p3_train.py`로 학습 (seed 0–4, 결과는 `results/`, 가중치는 `checkpoints/`)
 4. `p4_predict.py`로 새 영상 추론
 
 비교 실험의 옵션 조합은 6.0과 6.1, 6.2의 표에 있는 설정(`--post`, `--feat`, `--model`)을 그대로 바꿔 실행하면 됩니다.
+
+### 8.1 검증
+
+저장소를 ZIP으로 새로 받아 위 순서(p2 → p3)대로 실행해 확인했습니다.
+
+- 최종 설정: val 0.944 ± 0.003, test 0.987 ± 0.004 (5 seed 평균, 윈도우 정확도), 영상 단위 정확도 val/test 모두 1.000
+- 베이스라인(6.0의 설정): val 0.838 ± 0.011, test 0.962 ± 0.004
+- 데이터셋 윈도우 수: train 914 / val 337 / test 271 (영상 17 / 6 / 7개)
+- 새 가상환경(Python 3.9.25)에서 `pip install -r requirements.txt`만 설치한 뒤 p2 → p3를 실행해 같은 결과(test 정확도 0.987, 1338/1355)를 얻었습니다. torch 2.8.0 등 requirements의 모든 패키지 import도 확인했습니다.
