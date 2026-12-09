@@ -39,7 +39,7 @@ def main():
             ids.append(i); pts.append([[l.x, -l.y, l.z] for l in r.pose_world_landmarks.landmark])
         i += 1
     cap.release()
-    motion, valid = prepare_motion(np.array(ids), np.array(pts), fps, cfg["post"])
+    motion, valid = prepare_motion(np.array(ids), np.array(pts), fps, cfg["post"], norm=cfg.get("norm", "none"))
     X, starts = make_windows(make_features(motion, cfg["feat"]), valid, cfg["seq_len"], cfg["stride"])
     if len(X) == 0:
         raise SystemExit("No valid windows (too short or pose missing).")

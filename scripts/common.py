@@ -49,13 +49,52 @@ def moving_average(pts, k=5):
     return np.stack([p[i:i + len(pts)] for i in range(k)]).mean(axis=0)
 
 
-def prepare_motion(frames, pts, fps, post="target", target_fps=TARGET_FPS):
-    """post: raw | target | ma5  (ma5 = target + 5-frame moving average)."""
+def rot_y_rad(pts, t):
+    """Rotate keypoints about the vertical (y) axis by t radians (scalar or one angle per frame)."""
+    t = np.asarray(t, dtype=np.float64)
+    c, s = np.cos(t), np.sin(t)
+    if t.ndim:                                   # per-frame angles -> broadcast over the 33 landmarks
+        c, s = c[:, None], s[:, None]
+    out = pts.copy()
+    out[..., 0] = c * pts[..., 0] + s * pts[..., 2]
+    out[..., 2] = -s * pts[..., 0] + c * pts[..., 2]
+    return out
+
+
+def normalize_body(pts, scale=True, yaw=True, smooth=31):
+    """Make the skeleton independent of body size and of the direction the person faces.
+      scale: divide by the video's median torso length (mid-shoulder to mid-hip, 3D)  -> body-size invariant
+      yaw  : rotate each frame about the vertical axis so the shoulder line lies along +x. The angle is the circular
+             mean of the shoulder-line direction over `smooth` frames, so it changes slowly and does not add jitter
+             to the velocities.  -> camera-yaw invariant (exact for a constant rotation of the whole video)
+    It does not fix pitch/roll of the camera, nor MediaPipe's own errors in side/back views."""
+    out = pts.copy()
+    if yaw:
+        v = out[:, 12, [0, 2]] - out[:, 11, [0, 2]]            # right shoulder - left shoulder in the x-z plane
+        ang = np.arctan2(v[:, 1], v[:, 0])
+        k = max(1, int(smooth)); pad = k // 2
+        cs = np.pad(np.cos(ang), pad, mode="edge"); sn = np.pad(np.sin(ang), pad, mode="edge")
+        ker = np.ones(k) / k
+        ang_s = np.arctan2(np.convolve(sn, ker, "valid"), np.convolve(cs, ker, "valid"))
+        out = rot_y_rad(out, ang_s)
+    if scale:
+        torso = np.linalg.norm(out[:, [11, 12]].mean(1) - out[:, [23, 24]].mean(1), axis=1)
+        s = float(np.median(torso))
+        if s > 1e-6:
+            out = out / s
+    return out
+
+
+def prepare_motion(frames, pts, fps, post="target", target_fps=TARGET_FPS, norm="none"):
+    """post: raw | target | ma5  (ma5 = target + 5-frame moving average).
+    norm: none | scale | yaw | scale+yaw  (body-size / facing-direction normalisation, applied last)."""
     if post in ("target", "ma5"):
         pts = height_correct(pts)
     pts, valid = resample(frames, pts, fps, target_fps)
     if post == "ma5":
         pts = moving_average(pts, 5)
+    if norm != "none":
+        pts = normalize_body(pts, scale="scale" in norm, yaw="yaw" in norm)
     return pts, valid
 
 

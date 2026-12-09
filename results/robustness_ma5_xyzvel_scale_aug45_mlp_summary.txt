@@ -1,0 +1,23 @@
+ma5_xyzvel_scale_aug45_mlp: synthetic robustness (5-seed mean; see script docstring for limits)
+
+[val]
+condition  windows  win_acc  win_acc_std  video_acc  recall_ArmRaise  recall_JumpingJack  recall_Taekwondo
+ original      337    0.934        0.006      1.000            0.916               0.929             0.954
+    yaw30      337    0.899        0.026      1.000            0.839               0.917             0.940
+    yaw60      337    0.814        0.048      0.933            0.671               0.848             0.919
+    yaw90      337    0.487        0.061      0.367            0.210               0.186             0.921
+scale0.85      337    0.934        0.006      1.000            0.916               0.929             0.954
+scale1.15      337    0.934        0.006      1.000            0.916               0.929             0.954
+ speed0.8      421    0.904        0.006      1.000            0.909               0.901             0.902
+speed1.25      268    0.926        0.003      1.000            0.912               0.934             0.934
+
+[test]
+condition  windows  win_acc  win_acc_std  video_acc  recall_ArmRaise  recall_JumpingJack  recall_Taekwondo
+ original      271    0.988        0.003      1.000            1.000               0.970             0.990
+    yaw30      271    0.987        0.004      1.000            1.000               0.961             0.992
+    yaw60      271    0.892        0.039      0.943            0.805               0.803             0.994
+    yaw90      271    0.538        0.074      0.457            0.231               0.036             0.995
+scale0.85      271    0.988        0.003      1.000            1.000               0.970             0.990
+scale1.15      271    0.988        0.003      1.000            1.000               0.970             0.990
+ speed0.8      340    0.984        0.009      1.000            1.000               0.945             0.994
+speed1.25      215    0.992        0.003      1.000            1.000               0.977             0.994

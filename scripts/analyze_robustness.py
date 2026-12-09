@@ -32,7 +32,7 @@ def get_windows(videos, cfg, yaw=0, scale=1.0, speed=1.0):
     out = []
     for split, vid, cls, frames, pts, fps in videos:
         p = rot_y(pts, yaw) * scale if (yaw or scale != 1.0) else pts
-        motion, valid = prepare_motion(frames, p, fps * speed, cfg["post"])
+        motion, valid = prepare_motion(frames, p, fps * speed, cfg["post"], norm=cfg.get("norm", "none"))
         X, _ = make_windows(make_features(motion, cfg["feat"]), valid, cfg["seq_len"], cfg["stride"])
         if len(X):
             out.append((split, vid, cls, X))

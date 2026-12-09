@@ -91,7 +91,7 @@ def main():
                 continue
             frames, pts, _v, fps = load_npz(p)
             fps = fps or (float(r["fps"]) if str(r["fps"]) != "" else cfg["fps"])
-            motion, valid = prepare_motion(frames, pts, fps, cfg["post"])
+            motion, valid = prepare_motion(frames, pts, fps, cfg["post"], norm=cfg.get("norm", "none"))
             X, starts = make_windows(make_features(motion, cfg["feat"]), valid, cfg["seq_len"], cfg["stride"])
             if len(X) == 0:
                 continue

@@ -1,0 +1,119 @@
+train: 17 videos,  4570 windows
+val  :  6 videos,   337 windows
+test :  7 videos,   271 windows
+labels: {'ArmRaise': 0, 'JumpingJack': 1, 'Taekwondo': 2}
+ma5_xyzvel_scale_aug45_mlp   val_window_acc     0.934 +- 0.006
+ma5_xyzvel_scale_aug45_mlp   val_video_acc      1.000 +- 0.000
+ma5_xyzvel_scale_aug45_mlp   test_window_acc    0.988 +- 0.003
+ma5_xyzvel_scale_aug45_mlp   test_video_acc     1.000 +- 0.000
+
+[val / window-level, sum of 5 seeds]
+class          precision  recall     f1  support
+ArmRaise           0.911   0.916  0.914      595
+JumpingJack        0.961   0.929  0.944      420
+Taekwondo          0.938   0.954  0.946      670
+accuracy = 0.934  (diagonal / total = 1574/1685)
+saved confusion matrices -> results/ma5_xyzvel_scale_aug45_mlp_cm_val_*.png
+
+[test / window-level, sum of 5 seeds]
+class          precision  recall     f1  support
+ArmRaise           0.973   1.000  0.986      390
+JumpingJack        0.985   0.970  0.977      335
+Taekwondo          1.000   0.990  0.995      630
+accuracy = 0.988  (diagonal / total = 1339/1355)
+saved confusion matrices -> results/ma5_xyzvel_scale_aug45_mlp_cm_test_*.png
+ma5_xyzvel_scale_aug45_mlp: synthetic robustness (5-seed mean; see script docstring for limits)
+
+[val]
+condition  windows  win_acc  win_acc_std  video_acc  recall_ArmRaise  recall_JumpingJack  recall_Taekwondo
+ original      337    0.934        0.006      1.000            0.916               0.929             0.954
+    yaw30      337    0.899        0.026      1.000            0.839               0.917             0.940
+    yaw60      337    0.814        0.048      0.933            0.671               0.848             0.919
+    yaw90      337    0.487        0.061      0.367            0.210               0.186             0.921
+scale0.85      337    0.934        0.006      1.000            0.916               0.929             0.954
+scale1.15      337    0.934        0.006      1.000            0.916               0.929             0.954
+ speed0.8      421    0.904        0.006      1.000            0.909               0.901             0.902
+speed1.25      268    0.926        0.003      1.000            0.912               0.934             0.934
+
+[test]
+condition  windows  win_acc  win_acc_std  video_acc  recall_ArmRaise  recall_JumpingJack  recall_Taekwondo
+ original      271    0.988        0.003      1.000            1.000               0.970             0.990
+    yaw30      271    0.987        0.004      1.000            1.000               0.961             0.992
+    yaw60      271    0.892        0.039      0.943            0.805               0.803             0.994
+    yaw90      271    0.538        0.074      0.457            0.231               0.036             0.995
+scale0.85      271    0.988        0.003      1.000            1.000               0.970             0.990
+scale1.15      271    0.988        0.003      1.000            1.000               0.970             0.990
+ speed0.8      340    0.984        0.009      1.000            1.000               0.945             0.994
+speed1.25      215    0.992        0.003      1.000            1.000               0.977             0.994
+train: 17 videos,  4570 windows
+val  :  6 videos,   337 windows
+test :  7 videos,   271 windows
+labels: {'ArmRaise': 0, 'JumpingJack': 1, 'Taekwondo': 2}
+ma5_xyzvel_scale_aug90_mlp   val_window_acc     0.921 +- 0.013
+ma5_xyzvel_scale_aug90_mlp   val_video_acc      1.000 +- 0.000
+ma5_xyzvel_scale_aug90_mlp   test_window_acc    0.988 +- 0.004
+ma5_xyzvel_scale_aug90_mlp   test_video_acc     1.000 +- 0.000
+
+[val / window-level, sum of 5 seeds]
+class          precision  recall     f1  support
+ArmRaise           0.891   0.891  0.891      595
+JumpingJack        0.944   0.924  0.934      420
+Taekwondo          0.934   0.946  0.940      670
+accuracy = 0.921  (diagonal / total = 1552/1685)
+saved confusion matrices -> results/ma5_xyzvel_scale_aug90_mlp_cm_val_*.png
+
+[test / window-level, sum of 5 seeds]
+class          precision  recall     f1  support
+ArmRaise           0.973   1.000  0.986      390
+JumpingJack        0.985   0.970  0.977      335
+Taekwondo          1.000   0.990  0.995      630
+accuracy = 0.988  (diagonal / total = 1339/1355)
+saved confusion matrices -> results/ma5_xyzvel_scale_aug90_mlp_cm_test_*.png
+ma5_xyzvel_scale_aug90_mlp: synthetic robustness (5-seed mean; see script docstring for limits)
+
+[val]
+condition  windows  win_acc  win_acc_std  video_acc  recall_ArmRaise  recall_JumpingJack  recall_Taekwondo
+ original      337    0.921        0.013      1.000            0.891               0.924             0.946
+    yaw30      337    0.907        0.016      1.000            0.864               0.919             0.939
+    yaw60      337    0.874        0.022      1.000            0.808               0.919             0.903
+    yaw90      337    0.817        0.037      0.967            0.746               0.862             0.851
+scale0.85      337    0.921        0.013      1.000            0.891               0.924             0.946
+scale1.15      337    0.921        0.013      1.000            0.891               0.924             0.946
+ speed0.8      421    0.887        0.014      1.000            0.893               0.870             0.893
+speed1.25      268    0.901        0.015      1.000            0.844               0.928             0.934
+
+[test]
+condition  windows  win_acc  win_acc_std  video_acc  recall_ArmRaise  recall_JumpingJack  recall_Taekwondo
+ original      271    0.988        0.004      1.000            1.000               0.970             0.990
+    yaw30      271    0.984        0.004      1.000            0.997               0.970             0.983
+    yaw60      271    0.985        0.006      1.000            1.000               0.961             0.987
+    yaw90      271    0.942        0.051      0.971            0.913               0.887             0.989
+scale0.85      271    0.988        0.004      1.000            1.000               0.970             0.990
+scale1.15      271    0.988        0.004      1.000            1.000               0.970             0.990
+ speed0.8      340    0.979        0.013      1.000            1.000               0.929             0.994
+speed1.25      215    0.993        0.004      1.000            1.000               0.981             0.994
+setting                                   val win       test win  val vid  test vid
+-----------------------------------------------------------------------------------
+final (ma5, xyz+vel)                 0.944+-0.003   0.987+-0.004    1.000     1.000
++ scale norm                         0.953+-0.010   0.985+-0.005    1.000     1.000
++ scale+yaw norm                     0.871+-0.016   0.976+-0.008    1.000     1.000
++ rotation/scale augmentation        0.947+-0.006   0.965+-0.015    1.000     1.000
+scale norm + rotation aug 45         0.934+-0.006   0.988+-0.003    1.000     1.000
+scale norm + rotation aug 90         0.921+-0.013   0.988+-0.004    1.000     1.000
+
+Synthetic robustness: test window accuracy (5-seed mean)
+setting                             original     yaw30     yaw60     yaw90 scale0.85 scale1.15  speed0.8 speed1.25
+final (ma5, xyz+vel)                   0.987     0.818     0.712     0.478     0.666     0.730     0.976     0.991
++ scale norm                           0.985     0.831     0.642     0.476     0.985     0.985     0.965     0.993
++ scale+yaw norm                       0.976     0.976     0.976     0.976     0.976     0.976     0.971     0.986
++ rotation/scale augmentation          0.965     0.970     0.838     0.597     0.929     0.918     0.958     0.964
+scale norm + rotation aug 45           0.988     0.987     0.892     0.538     0.988     0.988     0.984     0.992
+scale norm + rotation aug 90           0.988     0.984     0.985     0.942     0.988     0.988     0.979     0.993
+
+Synthetic robustness: test JumpingJack recall
+final (ma5, xyz+vel)                   0.973     0.316     0.000     0.000     0.800     0.484     0.929     0.981
++ scale norm                           0.985     0.409     0.012     0.000     0.985     0.985     0.914     0.989
++ scale+yaw norm                       0.973     0.973     0.973     0.973     0.973     0.973     0.948     0.981
++ rotation/scale augmentation          0.970     0.955     0.585     0.000     0.833     0.985     0.929     0.970
+scale norm + rotation aug 45           0.970     0.961     0.803     0.036     0.970     0.970     0.945     0.977
+scale norm + rotation aug 90           0.970     0.970     0.961     0.887     0.970     0.970     0.929     0.981
