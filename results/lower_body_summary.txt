@@ -1,0 +1,39 @@
+Part 1. Separation of JumpingJack vs ArmRaise windows by lower-body indicators (AUC: 1.0 perfect, 0.5 none)
+
+split  n_JJ  n_AR  spread_range  lift_range  hip_range  leg_speed
+train   194   407         0.994       0.892      0.967      0.991
+  val    84   119         0.955       0.854      0.972      0.973
+ test    67    78         0.981       0.974      0.987      0.983
+
+Median indicator per class (all splits):
+             spread_range  lift_range  hip_range  leg_speed
+cls                                                        
+ArmRaise            0.119       0.012      0.022      0.085
+JumpingJack         1.813       0.038      0.135      0.612
+
+
+Part 2. Final model (seed-averaged prediction): JumpingJack -> ArmRaise windows = 7 (val 5, test 2)
+
+Their lower-body indicators vs correctly classified JumpingJack windows (median):
+              JJ->AR errors  JJ correct  ArmRaise (all)
+spread_range          0.182       1.910           0.119
+lift_range            0.016       0.044           0.012
+hip_range             0.027       0.139           0.022
+leg_speed             0.115       0.616           0.085
+
+Error windows:
+split       video_id  t_start  conf  spread_range  lift_range  hip_range  leg_speed
+  val JumpingJack_07      0.0 0.997         0.057       0.012      0.019      0.115
+  val JumpingJack_07      0.5 0.998         0.230       0.026      0.027      0.131
+  val JumpingJack_07      1.0 0.997         0.182       0.023      0.025      0.096
+  val JumpingJack_07      1.5 0.991         0.027       0.010      0.037      0.106
+  val JumpingJack_07     10.5 0.882         2.481       0.028      0.162      0.786
+ test JumpingJack_09      0.0 0.472         0.114       0.012      0.024      0.064
+ test JumpingJack_09      0.5 0.606         0.239       0.016      0.038      0.131
+
+
+Part 3. Two-stage rule: model says ArmRaise and leg_speed >= tau -> JumpingJack.  tau = 0.302 m/s (chosen on train windows only, balanced accuracy 0.978)
+
+split  windows  wrong_before  wrong_after  JJ_to_AR_fixed  new_errors  acc_before  acc_after
+  val      337            15           18               1           6       0.955      0.947
+ test      271             2            2               0           0       0.993      0.993

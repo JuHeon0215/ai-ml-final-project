@@ -1,0 +1,44 @@
+Share of 30-frame windows (stride 15) that contain each basic movement, per class (all 30 videos)
+thresholds: kick lift>=0.3 m, punch reach>=0.45 with other elbow<=120, wide stance>=1.6 x shoulder width, min 3 frames
+
+              kick  punch  wide_stance  any_basic
+cls                                              
+ArmRaise     0.005  0.013        0.083      0.018
+JumpingJack  0.000  0.000        0.061      0.000
+Taekwondo    0.232  0.108        0.269      0.314
+
+Per video (share of windows):
+        cls            vid split  windows  kick  punch  wide_stance  any_basic
+   ArmRaise    ArmRaise_01 train       61 0.000  0.000        0.000      0.000
+   ArmRaise    ArmRaise_02 train       80 0.000  0.100        0.000      0.100
+   ArmRaise    ArmRaise_03 train       20 0.000  0.000        0.000      0.000
+   ArmRaise    ArmRaise_04 train      153 0.020  0.000        0.000      0.020
+   ArmRaise    ArmRaise_05 train       44 0.000  0.000        0.000      0.000
+   ArmRaise    ArmRaise_06 train       49 0.000  0.000        0.000      0.000
+   ArmRaise    ArmRaise_07   val       59 0.000  0.000        0.847      0.000
+   ArmRaise    ArmRaise_08   val       60 0.000  0.000        0.000      0.000
+   ArmRaise    ArmRaise_09  test       49 0.000  0.000        0.000      0.000
+   ArmRaise    ArmRaise_10  test       29 0.000  0.000        0.000      0.000
+JumpingJack JumpingJack_01 train        9 0.000  0.000        0.000      0.000
+JumpingJack JumpingJack_02 train        7 0.000  0.000        0.000      0.000
+JumpingJack JumpingJack_03 train       64 0.000  0.000        0.062      0.000
+JumpingJack JumpingJack_04 train       23 0.000  0.000        0.217      0.000
+JumpingJack JumpingJack_05 train       39 0.000  0.000        0.000      0.000
+JumpingJack JumpingJack_06 train       52 0.000  0.000        0.000      0.000
+JumpingJack JumpingJack_07   val       42 0.000  0.000        0.286      0.000
+JumpingJack JumpingJack_08   val       42 0.000  0.000        0.000      0.000
+JumpingJack JumpingJack_09  test       60 0.000  0.000        0.000      0.000
+JumpingJack JumpingJack_10  test        7 0.000  0.000        0.000      0.000
+  Taekwondo   Taekwondo_01 train       75 0.080  0.107        0.160      0.160
+  Taekwondo   Taekwondo_02 train       73 0.205  0.123        0.192      0.301
+  Taekwondo   Taekwondo_03 train       51 0.333  0.078        0.471      0.392
+  Taekwondo   Taekwondo_04   val       72 0.097  0.097        0.194      0.194
+  Taekwondo   Taekwondo_05   val       62 0.097  0.097        0.210      0.194
+  Taekwondo   Taekwondo_06 train       52 0.288  0.096        0.212      0.365
+  Taekwondo   Taekwondo_07  test       39 0.333  0.128        0.308      0.385
+  Taekwondo   Taekwondo_08  test       42 0.405  0.167        0.357      0.548
+  Taekwondo   Taekwondo_09  test       45 0.378  0.133        0.356      0.467
+  Taekwondo   Taekwondo_10 train       62 0.323  0.081        0.371      0.355
+
+Taekwondo videos: any_basic share min 0.160 / median 0.360
+Other videos:     any_basic share max 0.100 / median 0.000
